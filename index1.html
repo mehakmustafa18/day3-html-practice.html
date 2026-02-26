@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saudi Arabia – Welcome to Arabia</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Tailwind config – extend theme & enable dark mode via class */
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body:    ['"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ── tiny helpers that Tailwind CDN can't generate ── */
+    body { font-family: 'DM Sans', sans-serif; }
+
+    /* hero starry background */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%,  #1a1a3e 0%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 15% 85%, #2a1a0a 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 85% 85%, #1a0f05 0%, transparent 55%),
+        linear-gradient(180deg, #05050f 0%, #0d0d1a 35%, #1a120a 68%, #0d0808 100%);
+    }
+
+    /* stars */
+    .stars::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 8%  12%, rgba(255,255,255,.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 22%  6%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 38% 18%, rgba(255,255,255,.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 54%  4%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 68% 10%, rgba(255,255,255,.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 83% 16%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 14% 32%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 26%, rgba(255,255,255,.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 30%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 62% 24%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 77% 28%, rgba(255,255,255,.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 91% 20%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5%  48%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 19% 43%, rgba(255,255,255,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 36% 40%, rgba(255,255,255,.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 51% 46%, rgba(255,255,255,.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 67% 38%, rgba(255,255,255,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 44%, rgba(255,255,255,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 94% 36%, rgba(255,255,255,.7) 0%, transparent 100%);
+    }
+
+    /* rock silhouettes */
+    .rocks {
+      background:
+        radial-gradient(ellipse 20% 65% at  7% 100%, #0c0a07 0%, transparent 68%),
+        radial-gradient(ellipse 16% 55% at 17% 100%, #110f08 0%, transparent 62%),
+        radial-gradient(ellipse 11% 42% at 24% 100%, #0f0e0a 0%, transparent 58%),
+        radial-gradient(ellipse 20% 65% at 93% 100%, #0b0907 0%, transparent 68%),
+        radial-gradient(ellipse 16% 55% at 83% 100%, #0f0d08 0%, transparent 62%),
+        radial-gradient(ellipse 11% 42% at 77% 100%, #0d0c08 0%, transparent 58%);
+    }
+
+    /* torch flicker */
+    @keyframes flicker {
+      0%,100%{ opacity:1;  transform:scale(1);    }
+      40%    { opacity:.82; transform:scale(.90); }
+      70%    { opacity:.95; transform:scale(1.04); }
+    }
+    .torch-glow { animation: flicker 1.6s ease-in-out infinite; }
+
+    /* scroll-card hover */
+    .scroll-card { transition: transform .35s ease, box-shadow .35s ease; }
+    .scroll-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.55); }
+
+    /* fade-up on load */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0);    }
+    }
+    .fade-up-1 { animation: fadeUp .9s ease .15s both; }
+    .fade-up-2 { animation: fadeUp .9s ease .35s both; }
+    .fade-up-3 { animation: fadeUp .9s ease .55s both; }
+
+    /* desert section landscape */
+    .desert-bg {
+      background: linear-gradient(180deg,
+        #1a0d06 0%, #3d1f0d 20%, #7a3d18 40%,
+        #a0521e 55%, #c4742a 65%, #8b4513 80%,
+        #2d1206 100%);
+    }
+
+    /* Hisma italic script font */
+    .hisma { font-family: 'Playfair Display', serif; font-style: italic; }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white font-body overflow-x-hidden">
+
+       <!-- SECTION 1 – HERO -->
+  
+  <section class="relative w-full min-h-screen flex flex-col overflow-hidden hero-bg">
+
+    <!-- stars layer -->
+    <div class="stars absolute inset-0 z-0 pointer-events-none"></div>
+
+    <!-- rock silhouettes -->
+    <div class="rocks absolute bottom-0 left-0 right-0 h-2/5 z-10 pointer-events-none"></div>
+
+    <!-- ground -->
+    <div class="absolute bottom-0 left-0 right-0 h-1/5 z-10 pointer-events-none"
+         style="background:linear-gradient(180deg,transparent 0%,#130e08 45%,#0a0806 100%)"></div>
+
+    <!-- torch figure -->
+    <div class="absolute bottom-[22%] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none">
+      <div class="w-4 h-4 rounded-full bg-stone-800 mb-[-3px] relative z-10"></div>
+      <div class="relative w-4 h-14 bg-stone-900 rounded-t-lg">
+        <div class="absolute top-2 right-[-20px] w-6 h-[3px] bg-stone-800 rounded"
+             style="transform:rotate(-55deg);transform-origin:left center">
+          <!-- glow -->
+          <div class="torch-glow absolute top-[-14px] right-[-12px] w-3 h-3 rounded-full bg-orange-400"
+               style="box-shadow:0 0 8px 4px #f97316,0 0 22px 12px rgba(249,115,22,.45),0 0 50px 25px rgba(249,115,22,.2)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="relative z-30 flex items-center justify-between px-6 md:px-14 py-6">
+      <!-- Logo -->
+      <img src="Frame 40036 (1).png" alt="logo">
+
+      <!-- right side -->
+      <div class="flex items-center gap-8 md:gap-12">
+        <!-- dark/light toggle -->
+        <button id="themeToggle"
+          class="flex items-center gap-1.5 bg-white/10 backdrop-blur border border-white/25 rounded-full px-3 py-1.5 text-sm cursor-pointer hover:bg-white/20 transition"
+          aria-label="Toggle dark/light mode">
+          <span id="moonIcon">🌙</span>
+          <span class="w-5 h-5 rounded-full bg-white/90 flex items-center justify-center text-xs" id="sunIcon">☀️</span>
+        </button>
+
+        <!-- links – hidden on mobile, shown md+ -->
+        <ul class="hidden md:flex items-center gap-10 list-none">
+          <li><a href="#destinations" class="text-white/90 hover:text-white transition text-sm font-medium">Destinations</a></li>
+          <li><a href="#members"      class="text-white/90 hover:text-white transition text-sm font-medium">Members</a></li>
+          <li><a href="#gallery"      class="text-white/90 hover:text-white transition text-sm font-medium">Gallery</a></li>
+        </ul>
+
+        <!-- mobile hamburger -->
+        <button class="md:hidden text-white" id="mobileMenuBtn" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden z-40 absolute top-20 left-0 right-0 bg-black/80 backdrop-blur px-8 py-6 flex-col gap-5">
+      <a href="#destinations" class="text-white text-lg">Destinations</a>
+      <a href="#members"      class="text-white text-lg">Members</a>
+      <a href="#gallery"      class="text-white text-lg">Gallery</a>
+    </div>
+
+    <!-- HERO CONTENT  -->
+    <div class="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-4 -mt-10">
+      <h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none tracking-tight drop-shadow-2xl fade-up-1">
+        Explore<br>Saudi Arabia
+      </h1>
+      <p class="mt-5 text-white/80 text-sm sm:text-base font-light leading-relaxed max-w-sm fade-up-2">
+        Saudi Arabia is rich in heritage and history. The country is<br class="hidden sm:block">
+        home to hundreds of historically important sites.
+      </p>
+    </div>
+
+    <!-- BOTTOM CARDS  -->
+    <div class="relative z-20 flex justify-between items-end px-6 md:px-14 pb-10 mt-4 gap-4 fade-up-3">
+      <div class="max-w-[220px] md:max-w-xs">
+        <h3 class="font-display font-bold text-lg md:text-xl mb-2">History and Heritage</h3>
+        <p class="text-xs md:text-sm text-white/75 font-light leading-relaxed">
+          Saudi Arabia has long occupied an important role at the center of the
+          Islamic and Arab worlds. Located at the heart of three continents.
+        </p>
+      </div>
+      <div class="max-w-[220px] md:max-w-xs text-right">
+        <h3 class="font-display font-bold text-lg md:text-xl mb-2">People and Culture</h3>
+        <p class="text-xs md:text-sm text-white/75 font-light leading-relaxed">
+          Saudi Arabia has a rich Culture Shaped by the diversity of its people,
+          which has formed the basis of its cultural identity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  
+       <!-- SPONSOR BAR -->
+  
+  <section class="bg-gray-900 dark:bg-gray-900 border-t border-white/5 py-6 px-6 md:px-14">
+    <div class="flex flex-wrap items-center justify-around gap-6 opacity-70">
+      <!-- SAUDIA -->
+      <div class="flex items-center gap-2">
+        <img src="Frame 39981.png" alt="SAUDIA">
+        
+      </div>
+      <!-- alrajhi bank -->
+      <div class="flex items-center gap-2">
+        <img src="Frame 39984.png" alt="">
+      </div>
+      <!-- stc -->
+      <div class="flex items-center gap-2">
+    <img src="STC-01 1.png" alt="">
+      </div>
+      <!-- Almarai
+      <div class="flex items-center gap-2">
+        <img src="Al_Rajhi_Bank_Logo.png" alt="">
+      </div> -->
+    </div>
+  </section>
+
+  
+
+  
+       <!-- SECTION 3 – EXPLORE CARD / CTA SLIDER -->
+  
+  <section id="gallery" class="bg-gray-950 px-6 md:px-14 pt-10 pb-16">
+
+    <!-- Hisma heading continuation (visible above card in design) -->
+    <div class="mb-6 flex items-start justify-between">
+      <div>
+        <p class="hisma text-2xl text-white/80 mb-0.5">Hisma</p>
+        <h2 class="font-display font-bold text-4xl md:text-5xl text-white leading-none">Desert</h2>
+      </div>
+      <!-- traveler badge -->
+      <div class="flex items-center gap-3">
+        <img src="https://i.pravatar.cc/48?img=12" alt="Wazeem Al Mulk"
+             class="w-11 h-11 rounded-full object-cover border border-white/25" />
+        <div>
+          <p class="text-white font-semibold text-sm">Wazeem Al Mulk</p>
+          <p class="text-white/55 text-xs">Traveler</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-white/70 text-sm font-light leading-relaxed max-w-2xl mb-8">
+      The Hisma Desert in Saudi Arabia is a realm of ethereal beauty that captivates the senses.
+      Its vast expanse of golden sand dunes, sculpted by the winds of time, creates a mesmerizing
+      landscape that stretches as far as the eye can see. As the sun sets, painting the sky with vivid hues.
+    </p>
+
+    <!-- Explore Card -->
+    <div id="destinations" class="scroll-card relative rounded-2xl overflow-hidden cursor-pointer group"
+         style="min-height:220px; background:linear-gradient(135deg,#2d1206 0%,#6b3012 30%,#a05820 55%,#7a3d18 80%,#1a0d06 100%)">
+
+      <!-- arch silhouette overlay -->
+      <div class="absolute inset-0 pointer-events-none"
+           style="background:
+             radial-gradient(ellipse 70% 90% at 50% 110%, rgba(0,0,0,.9) 0%, transparent 60%),
+             radial-gradient(ellipse 30% 60% at 20% 0%,   rgba(60,25,5,.8) 0%, transparent 60%),
+             radial-gradient(ellipse 30% 60% at 80% 0%,   rgba(50,20,5,.8) 0%, transparent 60%),
+             radial-gradient(ellipse 20% 35% at 55% 18%,  rgba(200,160,60,.35) 0%, transparent 50%)">
+      </div>
+
+      <!-- figure inside card -->
+      <div class="absolute bottom-[30%] left-[50%] -translate-x-1/2 pointer-events-none z-10">
+        <div class="w-1.5 h-1.5 rounded-full bg-stone-700 mb-[-1px]"></div>
+        <div class="w-1.5 h-7 bg-stone-800 rounded-t"></div>
+        <div class="absolute top-1 right-[-8px] w-2 h-[2px] bg-orange-400 rounded"
+             style="transform:rotate(-55deg);transform-origin:left center">
+          <div class="absolute top-[-4px] right-[-4px] w-2 h-2 rounded-full bg-orange-400"
+               style="box-shadow:0 0 6px 3px #f97316, 0 0 14px 7px rgba(249,115,22,.4)"></div>
+        </div>
+      </div>
+
+      <!-- card content -->
+      <div class="relative z-20 flex items-center justify-between px-8 py-8 h-full" style="min-height:220px;">
+        <div>
+          <p class="text-white font-display font-bold text-2xl md:text-3xl leading-tight drop-shadow">
+            Explore<br>Saudi Arabia
+          </p>
+        </div>
+        <!-- arrow button -->
+        <button class="w-12 h-12 rounded-full border-2 border-white/60 flex items-center justify-center
+                        hover:bg-white hover:border-white group-hover:scale-110 transition-all duration-300"
+                aria-label="Next">
+          <svg class="w-5 h-5 text-white group-hover:text-gray-900 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  
+       <!-- FOOTER -->
+  <footer class="bg-gray-900 border-t border-white/5 px-6 md:px-14 py-12">
+    <div class="flex flex-col md:flex-row gap-10 md:gap-0 md:justify-between">
+
+      <!-- logo -->
+      <div class="flex flex-col">
+        <span class="font-display text-3xl font-bold text-white tracking-tight">Saudi</span>
+        <span class="text-xs font-light tracking-widest text-white/65 mt-1">Welcome<br>to Arabia</span>
+      </div>
+
+      <!-- link groups -->
+      <div class="grid grid-cols-3 gap-x-12 gap-y-6 text-sm">
+        <!-- About -->
+        <div>
+          <p class="text-white font-semibold mb-3">About</p>
+          <ul class="space-y-2 text-white/60 font-light">
+            <li><a href="#" class="hover:text-white transition">About us</a></li>
+            <li><a href="#" class="hover:text-white transition">Features</a></li>
+            <li><a href="#" class="hover:text-white transition">News &amp; Blogs</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+          <p class="text-white font-semibold mb-3">Contact</p>
+          <ul class="space-y-2 text-white/60 font-light">
+            <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+            <li><a href="#" class="hover:text-white transition">Twitter</a></li>
+            <li><a href="#" class="hover:text-white transition">Facebook</a></li>
+          </ul>
+        </div>
+        <!-- Support -->
+        <div>
+          <p class="text-white font-semibold mb-3">Support</p>
+          <ul class="space-y-2 text-white/60 font-light">
+            <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+            <li><a href="#" class="hover:text-white transition">Support Centre</a></li>
+            <li><a href="#" class="hover:text-white transition">Feedback</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom line -->
+    <div class="mt-10 pt-6 border-t border-white/10 text-center text-white/30 text-xs">
+      © 2024 Saudi Tourism. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- 
+       JS — dark/light toggle + mobile menu -->
+  <script>
+    /* ── Dark / Light mode toggle ── */
+    const html        = document.documentElement;
+    const toggleBtn   = document.getElementById('themeToggle');
+    const moonIcon    = document.getElementById('moonIcon');
+    const sunIcon     = document.getElementById('sunIcon');
+
+    let isDark = true; // starts dark
+
+    toggleBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      if (isDark) {
+        html.classList.add('dark');
+        moonIcon.textContent = '🌙';
+        sunIcon.textContent  = '☀️';
+        document.body.style.backgroundColor = '';
+        document.body.style.color = '';
+      } else {
+        html.classList.remove('dark');
+        moonIcon.textContent = '☀️';
+        sunIcon.textContent  = '🌙';
+        // light mode — body gets a warm cream bg
+        document.body.style.backgroundColor = '#f5f0e8';
+        document.body.style.color = '#1a1209';
+      }
+    });
+
+    /* ── Mobile hamburger ── */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu    = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+
+    /* close mobile menu on link click */
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+      });
+    });
+
+    /* ── Smooth scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
